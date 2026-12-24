@@ -3,6 +3,8 @@
   "rootNamespace": "WapisChalo.Editor",
   "references": [
     "WapisChalo.Runtime",
+    "WapisChalo.Audio",
+    "WapisChalo.Interaction",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.HighDefinition.Runtime",

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 231f046a49acc9f43a29367c18efa5a7, type: 3}
+  m_Name: DefaultFlashlightConfig
+  m_EditorClassIdentifier: WapisChalo.Runtime::WapisChalo.Player.FlashlightConfig
+  intensityLumens: 420
+  range: 22
+  spotAngle: 52
+  innerSpotAngle: 24
+  colorTemperature: 5400
+  volumetricDimmer: 0.85
+  infiniteBattery: 0
+  maxBatterySeconds: 240
+  startingBatteryNormalized: 1
+  startingSpareBatteries: 1
+  lowBatteryFlickerThreshold: 0.22
+  minFlickerMultiplier: 0.25
+  enableSway: 1
+  swayFollowSpeed: 14

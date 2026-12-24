@@ -63,9 +63,10 @@ namespace WapisChalo.Editor
             // colliders are authored selectively via _COL / UCX_ proxies or simplified prefabs.
             importer.addCollider = false;
 
-            // Extract materials externally so they can be cleanly remapped to HDRP/Lit.
+            // Keep materials imported in-asset (Unity 6 deprecates ModelImporterMaterialLocation.External);
+            // extract or remap materials to HDRP/Lit via the Twinmotion FBX Material Remapper window.
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
-            importer.materialLocation = ModelImporterMaterialLocation.External;
+            importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
             importer.materialName = ModelImporterMaterialName.BasedOnMaterialName;
         }
 

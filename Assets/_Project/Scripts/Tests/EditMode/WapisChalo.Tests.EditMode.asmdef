@@ -3,6 +3,8 @@
   "rootNamespace": "WapisChalo.Tests.EditMode",
   "references": [
     "WapisChalo.Runtime",
+    "WapisChalo.Audio",
+    "WapisChalo.Interaction",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
