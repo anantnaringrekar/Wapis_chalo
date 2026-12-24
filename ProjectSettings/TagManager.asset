@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Player
+  - Interactable
+  - Enemy
+  - Surface_Concrete
+  - Surface_Wood
+  - Surface_Metal
+  - Surface_Water
+  - Surface_Dirt
+  - Surface_Grass
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - Player
+  - Interactable
+  - Enemy
+  - Glass
+  - AudioOccluder
+  - IgnoreFlashlight
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  - Interior
+  - Exterior
+  - Flashlight
+  - PracticalLamps
+  - HorrorAccent
+  - Light Layer 6
+  - Light Layer 7
+  - Decal Default
+  - Decal Architecture
+  - Decal Props
+  - Decal Grime
+  - Decal Layer 4
+  - Decal Layer 5
+  - Decal Layer 6
+  - Decal Layer 7

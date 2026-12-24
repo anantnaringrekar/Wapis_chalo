@@ -1,0 +1,31 @@
+# Wapis Chalo — EditorConfig for consistent formatting across OSes and IDEs
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# C# naming & style conventions (Visual Studio / Rider friendly)
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_prefer_braces = true:suggestion
+csharp_space_after_keywords_in_control_flow_statements = true
+dotnet_sort_system_directives_first = true
+
+[*.{json,asmdef,asmref,inputactions,shadergraph,shadersubgraph}]
+indent_style = space
+indent_size = 2
+
+[*.{shader,hlsl,cginc,compute,uss,uxml,tss}]
+indent_style = space
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
