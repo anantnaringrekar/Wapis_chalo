@@ -147,7 +147,7 @@ namespace WapisChalo.MultiCharacter
             CharacterActor target = FindActor(id);
             if (target == null) return;
 
-            if (_mode == PlayerControlMode.OnFootFree)
+            if (_mode == PlayerControlMode.OnFootFree || !_seatedCharacters.Contains(id))
             {
                 CharacterActor previous = _activeActor;
                 Vector3 position;
@@ -163,11 +163,12 @@ namespace WapisChalo.MultiCharacter
                     rotation = target.transform.rotation;
                 }
 
-                if (previous != null && previous != target)
+                if (previous != null && previous != target && !_seatedCharacters.Contains(previous.Id))
                 {
                     previous.PlaceStanding(previous.transform.position, previous.transform.rotation, false, false);
                 }
 
+                _mode = PlayerControlMode.OnFootFree;
                 ApplyOnFootPauseState();
                 target.PlaceStanding(position, rotation, true, true);
                 AttachCameraToPivot(target);
@@ -187,6 +188,7 @@ namespace WapisChalo.MultiCharacter
 
             Vector3 position = FindSafeExitWorldPoint(id);
             Quaternion rotation = ExitFacingRotation(position);
+            _mode = PlayerControlMode.OnFootFree;
             ApplyOnFootPauseState();
             target.PlaceStanding(position, rotation, true, true);
             AttachCameraToPivot(target);

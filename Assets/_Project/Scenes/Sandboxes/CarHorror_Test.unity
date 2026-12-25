@@ -90115,11 +90115,12 @@ Transform:
   m_GameObject: {fileID: 583109203}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: -0.72}
+  m_LocalPosition: {x: 0, y: 0.26, z: -0.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 419400390}
+  - {fileID: 1114627969}
   m_Father: {fileID: 1661084044}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &583109205
@@ -93258,7 +93259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WapisChalo.Runtime::WapisChalo.Core.NightCarAtmosphere
   _carRoot: {fileID: 1359689780}
-  _nightExposureEV: 5
+  _nightExposureEV: 3
   _moonlightIntensity: 0.6
   _scrollSpeed: 15
   _scrollDirection: -1
@@ -169499,6 +169500,11 @@ CapsuleCollider:
   m_Height: 10.031032
   m_Direction: 1
   m_Center: {x: 0, y: 5.015516, z: 0}
+--- !u!1 &1074794819 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+  m_PrefabInstance: {fileID: 1114627968}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1074858207
 GameObject:
   m_ObjectHideFlags: 0
@@ -175915,6 +175921,134 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1114615814}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1114627968
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 583109204}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.034
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1900001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      propertyPath: m_Name
+      value: Chinu_Model
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1114627971}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1114627970}
+  m_SourcePrefab: {fileID: 100100000, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+--- !u!4 &1114627969 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+  m_PrefabInstance: {fileID: 1114627968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1114627970
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074794819}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: af25268ad53c75b4b8cacd409f8a80cc, type: 3}
+  m_Controller: {fileID: 9100000, guid: 426ce2f33c9b62e479b3d7ca34e60eb1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1114627971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074794819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ddac2a17a5379f4ebf386b75db1990a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WapisChalo.Runtime::LocomotionAnimator
+  extraStates:
+  - cover to stand
+  - cover to stand (2)
+  - crouched sneaking left
+  - crouched sneaking right
+  - crouched to sprinting
+  - crouched to standing
+  - crouching idle
+  - falling idle
+  - falling to roll
+  - hard landing
+  - idle
+  - idle (2)
+  - idle (3)
+  - idle (4)
+  - idle (5)
+  - jumping up
+  - left cover sneak
+  - left turn
+  - right cover sneak
+  - right turn
+  - run to stop
+  - running
+  - stand to cover
+  - stand to cover (2)
+  - walking
 --- !u!1 &1114887106
 GameObject:
   m_ObjectHideFlags: 0
@@ -288747,7 +288881,6 @@ GameObject:
   - component: {fileID: 1823688466}
   - component: {fileID: 1823688465}
   - component: {fileID: 1823688468}
-  - component: {fileID: 1823688469}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -288968,23 +289101,6 @@ MonoBehaviour:
       data1: 0
       data2: 0
   defaultFrameSettings: 0
---- !u!114 &1823688469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1823688464}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 618b0e3f6c65dd247a4a016150006c57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.FreeCamera
-  m_LookSpeedController: 120
-  m_LookSpeedMouse: 4
-  m_MoveSpeed: 10
-  m_MoveSpeedIncrement: 2.5
-  m_Turbo: 10
 --- !u!1 &1825082351
 GameObject:
   m_ObjectHideFlags: 0
