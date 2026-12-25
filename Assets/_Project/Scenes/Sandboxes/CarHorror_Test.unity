@@ -877,7 +877,7 @@ MonoBehaviour:
   _moonlightIntensity: 0.6
   _scrollSpeed: 15
   _scrollDirection: -1
-  _carFrontSign: -1
+  _carFrontSign: 1
 --- !u!4 &600070114
 Transform:
   m_ObjectHideFlags: 0

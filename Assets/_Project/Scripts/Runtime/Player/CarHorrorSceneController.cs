@@ -95,6 +95,12 @@ namespace WapisChalo.Core
         private float _driverHeadTurnTimer = -1f;
         private Quaternion _driverOriginalRot;
 
+        public StoryPhase Phase => _phase;
+        public float PhaseTime => _phaseTime;
+        public bool TorchOn => _phoneTorchOn;
+
+        private bool _realBoyOnLeft;
+
         private struct InteractionPoint
         {
             public string id;
@@ -130,6 +136,11 @@ namespace WapisChalo.Core
             {
                 BuildPreviewCabin();
             }
+
+            _realBoyOnLeft = UnityEngine.Random.value < 0.5f;
+            CabinCast cast = gameObject.AddComponent<CabinCast>();
+            cast.Build(this, _playerCamera, _carRoot != null ? _carRoot : transform, _realBoyOnLeft);
+            if (_driverHead == null) _driverHead = cast.DriverHead;
 
             if (_autoStart)
             {
@@ -269,8 +280,8 @@ namespace WapisChalo.Core
             switch (_phase)
             {
                 case StoryPhase.AlmostHomeDark:
-                    list.Add(new InteractionPoint { id = "thepla", label = "Offer Baba a thepla with chilli pickle", carLocalPos = new Vector3(0.1f, 0.95f, 0.85f), enabled = true });
-                    list.Add(new InteractionPoint { id = "chinu_check", label = "Check why Chinu isn't kicking in his sleep", carLocalPos = new Vector3(0.05f, 1.05f, -0.3f), enabled = true });
+                    list.Add(new InteractionPoint { id = "thepla", label = "Offer Baba a thepla with chilli pickle", carLocalPos = new Vector3(-0.25f, 0.95f, 0.15f), enabled = true });
+                    list.Add(new InteractionPoint { id = "chinu_check", label = "Check why Chinu isn't kicking in his sleep", carLocalPos = new Vector3(0f, 1.05f, -0.72f), enabled = true });
                     break;
 
                 case StoryPhase.RunningBabaClimax:
@@ -278,7 +289,7 @@ namespace WapisChalo.Core
                     list.Add(new InteractionPoint { id = "door_handle", label = "Open the door for the man outside", carLocalPos = new Vector3(-1.05f, 0.9f, -0.25f), enabled = true });
                     if (!_driverExposed)
                     {
-                        list.Add(new InteractionPoint { id = "shout_trap", label = "Shout: 'Baba! Chinu's not breathing!'", carLocalPos = new Vector3(0.52f, 1.18f, 0.85f), enabled = true });
+                        list.Add(new InteractionPoint { id = "shout_trap", label = "Shout: 'Baba! Chinu's not breathing!'", carLocalPos = new Vector3(-0.49f, 1.25f, 0.2f), enabled = true });
                     }
                     break;
 
@@ -299,8 +310,10 @@ namespace WapisChalo.Core
                     break;
 
                 case StoryPhase.FinalLevelTree:
-                    list.Add(new InteractionPoint { id = "pick_tai", label = "Grab the boy saying 'Tai' and run", carLocalPos = new Vector3(-1.1f, 1.0f, 2.6f), enabled = true });
-                    list.Add(new InteractionPoint { id = "pick_didi", label = "Grab the boy saying 'Didi' and run", carLocalPos = new Vector3(1.1f, 1.0f, 2.6f), enabled = true });
+                    float realX = _realBoyOnLeft ? -1.1f : 0.4f;
+                    float otherX = _realBoyOnLeft ? 0.4f : -1.1f;
+                    list.Add(new InteractionPoint { id = "pick_tai", label = "Take this boy's hand and run", carLocalPos = new Vector3(realX, 1.25f, 2f), enabled = true });
+                    list.Add(new InteractionPoint { id = "pick_didi", label = "Take this boy's hand and run", carLocalPos = new Vector3(otherX, 1.25f, 2f), enabled = true });
                     break;
             }
 
@@ -413,7 +426,8 @@ namespace WapisChalo.Core
 
                 case "pick_tai":
                     // Real Chinu calls her Tai and met her eyes during torch check.
-                    if (_evidence.HasClue(ClueType.MouthNotEyes) || _evidence.ObservedCount >= 3)
+                    if (_evidence.HasClue(ClueType.MouthNotEyes) ||
+                        (_evidence.HasClue(ClueType.ChilliPaperEaten) && _evidence.HasClue(ClueType.KickingMissing)))
                     {
                         TriggerEnding("WAPIS CHALO", "True Ending — All Five Came Home.", "You drag the muddy boy backwards out of the circle. One frog croaks — then a hundred. Dawn breaks over the ghats. Chinu kicks your shin under the table and says, 'Tai, phone de na.' All five of you. Home.");
                     }
@@ -445,8 +459,8 @@ namespace WapisChalo.Core
 
         private void UpdateDriverHeadTurn()
         {
-            if (!_driverExposed || _driverHead == null) return;
-            Quaternion target = _driverOriginalRot * Quaternion.Euler(0f, 0f, 168f); // Twisted neck side-turn
+            if (!_driverExposed || _driverHead == null || _phase != StoryPhase.RunningBabaClimax) return;
+            Quaternion target = _driverOriginalRot * Quaternion.Euler(0f, 178f, 0f); // Twisted neck side-turn
             _driverHead.localRotation = Quaternion.Slerp(_driverHead.localRotation, target, Time.deltaTime * 2.5f);
         }
 
@@ -521,8 +535,8 @@ namespace WapisChalo.Core
                     break;
                 case StoryPhase.FinalLevelTree:
                     QueueSub("Aaji", "It is still night on that road, balka. Both boys have his face. Remember: look at their eyes with your torch (F) — and only bring ONE of them back.");
-                    QueueSub("Boy 1", "Tai! Tai, you came — help me!");
-                    QueueSub("Boy 2", "Didi... Didi, don't leave me here...");
+                    QueueSub("Boy", "Tai! Tai, you came!");
+                    QueueSub("Other Boy", "Tai! Don't leave me, Tai!");
                     break;
             }
         }
@@ -629,6 +643,16 @@ namespace WapisChalo.Core
 
         private void SetHeadlights(bool on)
         {
+            // NightCarAtmosphere creates the headlights at runtime, so pick them up here.
+            if (_carHeadlights.Count == 0)
+            {
+                foreach (string lightName in new[] { "Car Headlight -1", "Car Headlight 1" })
+                {
+                    GameObject go = GameObject.Find(lightName);
+                    if (go != null) _carHeadlights.Add(go.GetComponent<Light>());
+                }
+            }
+
             for (int i = 0; i < _carHeadlights.Count; i++)
             {
                 if (_carHeadlights[i] != null) _carHeadlights[i].enabled = on;
@@ -736,7 +760,7 @@ namespace WapisChalo.Core
             // Minimal phone battery indicator (diegetic HUD corner text, no panels)
             if (_battery != null)
             {
-                GUI.Label(new Rect(24, 18, 380, 30), $"PHONE BATTERY   {_battery.CurrentBattery:0.0}%     [F] Torch   [Click] Look", _batteryStyle);
+                GUI.Label(new Rect(24, 18, 700, 30), $"PHONE BATTERY   {_battery.CurrentBattery:0.0}%     [F] Torch   [Click] Look", _batteryStyle);
             }
 
             if (_phase == StoryPhase.Ended)

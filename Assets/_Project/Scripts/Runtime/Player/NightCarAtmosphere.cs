@@ -85,15 +85,27 @@ namespace WapisChalo.Core
             }
 
             Light[] allLights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+            // HDRP allows only one shadow-casting directional light.
+            // Keep the one pointing most downward as moonlight and switch the others off.
+            Light moon = null;
             foreach (Light l in allLights)
             {
-                if (l.type == LightType.Directional)
-                {
-                    l.enabled = true;
-                    l.intensity = _moonlightIntensity;
-                    l.color = new Color(0.55f, 0.68f, 1f);
-                    l.shadows = LightShadows.Soft;
-                }
+                if (l.type != LightType.Directional) continue;
+                if (moon == null || l.transform.forward.y < moon.transform.forward.y) moon = l;
+            }
+
+            foreach (Light l in allLights)
+            {
+                if (l.type != LightType.Directional) continue;
+                l.shadows = LightShadows.None;
+                l.enabled = l == moon;
+            }
+
+            if (moon != null)
+            {
+                moon.intensity = _moonlightIntensity;
+                moon.color = new Color(0.55f, 0.68f, 1f);
+                moon.shadows = LightShadows.Soft;
             }
         }
 
