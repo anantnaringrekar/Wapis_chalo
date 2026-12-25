@@ -133,6 +133,13 @@ namespace WapisChalo.Player
             _spotLight.intensity = _config.intensityLumens * multiplier;
         }
 
+        public void ForceOff()
+        {
+            _isOn = false;
+            if (_spotLight != null) _spotLight.enabled = false;
+            OnToggled?.Invoke(false);
+        }
+
         public void ToggleFlashlight()
         {
             if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing)

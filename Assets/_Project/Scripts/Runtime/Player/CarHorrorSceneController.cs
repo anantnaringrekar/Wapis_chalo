@@ -66,6 +66,23 @@ namespace WapisChalo.Core
 
         [Header("Optional Temporary Primitive Cabin (off by default — use ONLY before car model is imported)")]
         [SerializeField] private bool _buildStagingCabinForPreview = false;
+        [SerializeField] private bool _spawnPrimitiveCast = true;
+
+        // External solo-character possession flags (owned by MultiCharacterDirector).
+        public bool ExternalCameraControl { get; set; }
+        public bool PauseStoryTimeline { get; set; }
+        public bool PauseRoadScroll { get; set; }
+        public Transform CarRootTransform => _carRoot;
+
+        public void SetSeatAnchor(Transform seatAnchor)
+        {
+            if (seatAnchor != null) _seatAnchor = seatAnchor;
+        }
+
+        public void JumpToPhase(StoryPhase next)
+        {
+            EnterPhase(next);
+        }
 
         private BatteryManager _battery;
         private ClueEvidenceSystem _evidence;
@@ -138,9 +155,12 @@ namespace WapisChalo.Core
             }
 
             _realBoyOnLeft = UnityEngine.Random.value < 0.5f;
-            CabinCast cast = gameObject.AddComponent<CabinCast>();
-            cast.Build(this, _playerCamera, _carRoot != null ? _carRoot : transform, _realBoyOnLeft);
-            if (_driverHead == null) _driverHead = cast.DriverHead;
+            if (_spawnPrimitiveCast)
+            {
+                CabinCast cast = gameObject.AddComponent<CabinCast>();
+                cast.Build(this, _playerCamera, _carRoot != null ? _carRoot : transform, _realBoyOnLeft);
+                if (_driverHead == null) _driverHead = cast.DriverHead;
+            }
 
             if (_autoStart)
             {
@@ -184,12 +204,15 @@ namespace WapisChalo.Core
 
         private void Update()
         {
-            HandleInput();
+            if (!ExternalCameraControl) HandleInput();
 
             if (_phase != StoryPhase.Ended)
             {
-                _phaseTime += Time.deltaTime;
-                UpdatePhaseTimeline();
+                if (!PauseStoryTimeline)
+                {
+                    _phaseTime += Time.deltaTime;
+                    UpdatePhaseTimeline();
+                }
                 ScrollRoadsideProps();
             }
 
@@ -258,7 +281,7 @@ namespace WapisChalo.Core
 
         private void ApplyCameraTransform()
         {
-            if (_playerCamera == null) return;
+            if (ExternalCameraControl || _playerCamera == null) return;
             Transform camT = _playerCamera.transform;
             camT.position = _seatAnchor.position;
             Quaternion yawRot = Quaternion.AngleAxis(_yaw, Vector3.up);
@@ -661,6 +684,7 @@ namespace WapisChalo.Core
 
         private void ScrollRoadsideProps()
         {
+            if (PauseRoadScroll) return;
             // Moving the world past a stationary car keeps camera stable and cheap on GPU
             if (_phase == StoryPhase.RunningBabaClimax || _phase == StoryPhase.PostHandbrake) return;
             float speed = 16f * Time.deltaTime;

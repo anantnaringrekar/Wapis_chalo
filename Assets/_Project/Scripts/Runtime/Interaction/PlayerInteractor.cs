@@ -13,13 +13,20 @@ namespace WapisChalo.Interaction
         [Header("References")]
         [SerializeField] private InputReader _inputReader;
         [SerializeField] private Camera _playerCamera;
+        [SerializeField] private GameObject _interactorBody;
+
+        public GameObject InteractorBody
+        {
+            get => _interactorBody != null ? _interactorBody : gameObject;
+            set => _interactorBody = value;
+        }
 
         [Header("Raycast Settings")]
         [Min(0.5f)] [SerializeField] private float _interactDistance = 2.6f;
         [SerializeField] private LayerMask _interactableMask = ~0;
 
         public IInteractable CurrentTarget { get; private set; }
-        public string CurrentPrompt => CurrentTarget != null && CurrentTarget.CanInteract(gameObject)
+        public string CurrentPrompt => CurrentTarget != null && CurrentTarget.CanInteract(InteractorBody)
             ? CurrentTarget.InteractionPrompt
             : string.Empty;
 
@@ -100,6 +107,17 @@ namespace WapisChalo.Interaction
             }
         }
 
+        public void Configure(InputReader inputReader, Camera playerCamera)
+        {
+            if (_inputReader != null) _inputReader.InteractPressed -= TryInteract;
+            _inputReader = inputReader;
+            _playerCamera = playerCamera;
+
+            // Never subscribe from Edit Mode; Play Mode OnEnable handles normal scene startup.
+            if (_inputReader != null && isActiveAndEnabled && Application.isPlaying)
+                _inputReader.InteractPressed += TryInteract;
+        }
+
         public void TryInteract()
         {
             if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing)
@@ -107,9 +125,9 @@ namespace WapisChalo.Interaction
                 return;
             }
 
-            if (CurrentTarget != null && CurrentTarget.CanInteract(gameObject))
+            if (CurrentTarget != null && CurrentTarget.CanInteract(InteractorBody))
             {
-                CurrentTarget.Interact(gameObject);
+                CurrentTarget.Interact(InteractorBody);
             }
         }
     }

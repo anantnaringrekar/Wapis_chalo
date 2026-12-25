@@ -5,6 +5,7 @@
     "WapisChalo.Runtime",
     "WapisChalo.Audio",
     "WapisChalo.Interaction",
+    "WapisChalo.MultiCharacter",
     "Unity.InputSystem",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.HighDefinition.Runtime",

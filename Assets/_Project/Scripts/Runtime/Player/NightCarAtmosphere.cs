@@ -12,6 +12,8 @@ namespace WapisChalo.Core
     /// </summary>
     public sealed class NightCarAtmosphere : MonoBehaviour
     {
+        public bool ScrollEnabled { get; set; } = true;
+
         [Header("Car Root (auto-finds 'Car_Hatchback' if blank)")]
         [SerializeField] private Transform _carRoot;
 
@@ -26,6 +28,7 @@ namespace WapisChalo.Core
         [SerializeField] private float _scrollDirection = -1f;
         [Tooltip("Which way is the car's FRONT bumper? -1 if nose faces -Z, +1 if nose faces +Z.")]
         [SerializeField] private float _carFrontSign = -1f;
+        [SerializeField] private bool _buildPrimitiveForest = true;
 
         private readonly List<Transform> _movers = new List<Transform>();
         private Material _roadMat;
@@ -65,7 +68,7 @@ namespace WapisChalo.Core
             CreateMaterials();
             BuildRoad();
             BuildHeadlights();
-            BuildForestAndMilestones(b.center.x);
+            if (_buildPrimitiveForest) BuildForestAndMilestones(b.center.x);
         }
 
         private void SetupLighting()
@@ -238,6 +241,7 @@ namespace WapisChalo.Core
 
         private void Update()
         {
+            if (!ScrollEnabled) return;
             float step = _scrollSpeed * _scrollDirection * Time.deltaTime;
             for (int i = 0; i < _movers.Count; i++)
             {
