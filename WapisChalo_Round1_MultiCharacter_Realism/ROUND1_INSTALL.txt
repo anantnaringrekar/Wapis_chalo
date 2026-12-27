@@ -1,0 +1,82 @@
+WAPIS CHALO - ROUND 1 PATCH (BASE COMMIT d6f0574, branch multi-character)
+========================================================================
+Base verified: d6f0574 on multi-character (includes your 11 changes, BuildKonkanRoad.cs,
+and the deletion of MoveDebug.cs). Do NOT apply my earlier zip over this one.
+
+This package contains ONLY 7 .cs files (6 replacements, 1 new menu script). It does NOT
+overwrite CarHorror_Test.unity, .meta files, prefabs, or any newer scene changes you save.
+
+VERIFICATION
+- Compiled all four assembly boundaries (Runtime, Interaction, MultiCharacter, Editor)
+  against the actual modified repo sources: 0 compile errors in a clean rebuild.
+- Verified against your repo's own HDRP 17.7 materials: _BaseColorMap (NOT URP _BaseMap),
+  _NormalMap, _NormalScale and both _NORMALMAP + _NORMALMAP_TANGENT_SPACE keywords.
+- Play Mode itself was NOT run here (Unity Editor is not in this build environment).
+
+INSTALL
+1) In GitHub Desktop or PowerShell confirm you are on branch: multi-character
+   (your pushed commit d6f0574 is already safely on GitHub, so this is your backup).
+2) Close Unity (or let it reimport cleanly after extracting; closing first is safest).
+3) Right-click this zip -> Extract All -> set destination to:
+      C:\Users\ANANT\Wapis_chalo
+   It contains an Assets folder, so files land in their exact paths. Approve overwriting
+   the 6 existing .cs files only. Unity will generate the .meta for Round1SceneRepair.cs.
+4) Open CarHorror_Test.unity and wait for compilation (Console should show 0 compile errors).
+
+APPLY SCENE REPAIR ONCE (PRESERVES YOUR ROAD & SCENE)
+Menu: Wapis Chalo -> Realism Review -> Apply Round 1 Repair To Open Scene
+It saves your scene and:
+- wires existing Chinu_Model Animator/body references onto Character_Chinu's CharacterActor;
+- moves ONLY the 6 story stop-overlay groups out of inactive WapisChalo_StoryWorld into an
+  active "Story_Stop_Overlays_Active" container, so N / story phase changes can show story
+  props WITHOUT reactivating your disabled procedural ground/cube-forest world.
+
+WET ROAD TEXTURES (REEL-STYLE MATERIAL DETAIL)
+Menu: Tools -> Build Konkan Road
+WARNING: this rebuilds KonkanRoad (deletes and recreates that object, as your original script did).
+- Generates seam-free 512x512 asphalt aggregate albedo + normal maps in Assets/_Project/Art/Textures/
+- Updates WetAsphalt.mat using _BaseColorMap and _NormalMap (fixes the old Wet() returning existing
+  unchanged material), plus faded centre dashes and edge lines above the road surface.
+- Jungle Trees/Bushes/Grass scatter still requires models in those folders. They were empty at commit
+  time (only .meta files were pushed); add prefabs there and run this menu again when ready.
+
+RUNTIME CONFLICTS FIXED
+- StoryStopEnvironmentDirector now uses its own global Exposure Volume at priority 1200: above
+  NightLook (1000) and scene Volume, while MonsoonMood (2000) still supplies its fog/saturation/vignette
+  because MonsoonMood does not override Exposure. Stop ExposureEV values now actually take effect.
+- [ and ] keys still adjust exposure (now relative to the active stop, 0.25 EV steps) instead of doing
+  nothing behind the stop override.
+- NightLook no longer overwrites intensity on FlashlightController spotlights or Phone Torch lights,
+  so character torches, battery flicker and scripted phone torch settings work.
+
+CHARACTER BODY & SEATED HANDLING
+- CharacterActor auto-finds an animated child model such as Chinu_Model if Inspector refs were blank.
+- For a rigged Humanoid body in first person, the body can stay visible while its Head bone is hidden
+  (avoids camera-inside-skull); on switching away its original head scale is restored. Static unrigged
+  Tanvi is not shown at the first-person camera, and LocomotionAnimator is paused while seated so it
+  cannot force a standing Idle on a seated body.
+- Currently only Chinu_Model (rigged) and Tanvi (unrigged) exist in the scene. Baba, Aai and Aaji still
+  have NO body model assigned — deliberately NOT filled with clones of the Chinu boy mesh, which would
+  break story logic (each family member must look distinct). Assign each real model when available.
+
+TO ENABLE REAL SEATED BODIES AUTOMATICALLY (NO CODE EDIT LATER)
+1) Download a compatible Humanoid sitting clip named exactly: sitting idle.fbx (Mixamo "Sitting Idle"),
+   and optionally driving.fbx (Mixamo driving), into:
+   Assets/_Project/Art/Animations/ActionAdventure/
+2) Run Unity menu: Tools -> Build All Family Animations (your BuildFamilyAnimator script lowercases
+   filenames into state names, so "sitting idle" and "driving" are created and detected automatically).
+3) Now when a character sits, CharacterActor finds the state via Animator.HasState, CrossFades to it,
+   keeps LocomotionAnimator paused, and shows the body with its own head bone hidden for first person.
+
+REVIEW SCREENSHOT LOOP (REEL WORKFLOW)
+- Press Play, explore normally. Press F9 to save a clean PNG WITHOUT the MultiCharacter HUD box/text
+  into: C:\Users\ANANT\Wapis_chalo\ReviewShots\Wapis_YYYYMMDD_HHMMSS.png
+  Unity Console logs the exact full path each time F9 is pressed.
+- Upload the PNGs here (each should be well under 10 MB). Send 4-5 shots bounded by our story:
+  Shot A: inside rear-left seat looking toward front cabin / light and seats
+  Shot B: outside the car, headlight beam on the new textured wet asphalt and KonkanRoad markings
+  Shot C: milestone close-up / road surface detail from standing eye height
+  Shot D: First Stop props (press N to First Stop) - jackfruit, dropped toy, receding torch cue
+  Shot E: Chinu's body while standing and from camera view when possessed (verify head/scale)
+- In the next round I will judge those ACTUAL renders with a realism score and the ugliest/fake-looking
+  items worst-first, then patch accordingly.
